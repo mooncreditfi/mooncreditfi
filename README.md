@@ -637,7 +637,6 @@ religious advice.
 
 ------------------------------------------------------------------------
 
-::: {align="center"}
 **MoonCreditFi --- Building a more transparent path from capital to
 opportunity.**
 :::
