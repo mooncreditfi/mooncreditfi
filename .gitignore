@@ -1,0 +1,8 @@
+target/
+node_modules/
+.anchor/
+.env*
+.DS_Store
+*.key
+frontend/.output/
+frontend/.wrangler/
