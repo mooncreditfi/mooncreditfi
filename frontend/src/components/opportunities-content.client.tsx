@@ -31,7 +31,11 @@ import {
 } from "@/lib/use-mooncredit";
 import { SOLANA_NETWORK } from "@/lib/platform-capabilities";
 import { moonCreditProgramId, moonCreditUsdcMint, POSITION_SEED } from "@/lib/mooncredit-program";
-import { parseUsdcAmount, validateContributionAmount } from "@/lib/pool-utils";
+import {
+  filterCancelledPools,
+  parseUsdcAmount,
+  validateContributionAmount,
+} from "@/lib/pool-utils";
 import { txToast } from "@/lib/tx-toast";
 
 type LivePool = NonNullable<ReturnType<typeof usePools>["data"]>[number];
@@ -68,6 +72,7 @@ export function OpportunitiesContentClient() {
   } | null>(null);
   const [busy, setBusy] = useState(false);
   const pools = useMemo(() => poolsQuery.data ?? [], [poolsQuery.data]);
+  const availablePools = useMemo(() => filterCancelledPools(pools), [pools]);
   const proposals = useMemo(() => proposalsQuery.data ?? [], [proposalsQuery.data]);
   const proposalByKey = useMemo(
     () => new Map(proposals.map((proposal) => [proposal.publicKey.toBase58(), proposal])),
@@ -77,7 +82,7 @@ export function OpportunitiesContentClient() {
   const loading = poolsQuery.isLoading || proposalsQuery.isLoading;
   const filteredPools = useMemo(() => {
     const query = search.trim().toLowerCase();
-    return pools
+    return availablePools
       .filter(({ account, publicKey }) => {
         const status = statusName(account.status).toLowerCase();
         const remaining = account.fundingGoal.sub(account.totalContributed);
@@ -100,7 +105,7 @@ export function OpportunitiesContentClient() {
           : b.account.totalContributed.mul(new BN(10_000)).div(bGoal).toNumber();
         return bProgress - aProgress;
       });
-  }, [pools, search, statusFilter]);
+  }, [availablePools, search, statusFilter]);
 
   function reviewContribution(pool: LivePool) {
     if (!publicKey || !anchorWallet) {
@@ -192,7 +197,8 @@ export function OpportunitiesContentClient() {
       <div className="workspace-section-heading">
         <h2>Pool discovery</h2>
         <span>
-          {pools.length} on-chain {pools.length === 1 ? "pool" : "pools"} · {SOLANA_NETWORK}
+          {availablePools.length} active {availablePools.length === 1 ? "pool" : "pools"} ·{" "}
+          {SOLANA_NETWORK}
         </span>
       </div>
       <div className="opportunity-filters" role="search" aria-label="Filter live pools">
@@ -234,13 +240,15 @@ export function OpportunitiesContentClient() {
       )}
       {!loading && !loadError && filteredPools.length === 0 && (
         <div className="workspace-empty">
-          <h2>{pools.length ? "No matching pools" : "No live pools yet"}</h2>
+          <h2>{availablePools.length ? "No matching pools" : "No live pools yet"}</h2>
           <p>
-            {pools.length
+            {availablePools.length
               ? "Try a different address or status filter."
-              : "Approved proposals become discoverable here after an entrepreneur creates a pool. No business descriptions are available from the current on-chain account schema."}
+              : pools.length
+                ? "There are no active funding opportunities right now."
+                : "Approved proposals become discoverable here after an entrepreneur creates a pool. No business descriptions are available from the current on-chain account schema."}
           </p>
-          {pools.length > 0 && (
+          {availablePools.length > 0 && (
             <Button
               variant="quiet"
               onClick={() => {

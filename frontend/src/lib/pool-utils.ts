@@ -1,5 +1,22 @@
 import { BN } from "@coral-xyz/anchor";
 
+export function isCancelledPoolStatus(status: unknown): boolean {
+  const name =
+    typeof status === "string"
+      ? status
+      : typeof status === "object" && status !== null
+        ? (Object.keys(status)[0] ?? "")
+        : "";
+  const normalized = name.toLowerCase();
+  return normalized === "cancelled" || normalized === "canceled";
+}
+
+export function filterCancelledPools<T extends { account: { status: unknown } }>(
+  pools: readonly T[],
+): T[] {
+  return pools.filter(({ account }) => !isCancelledPoolStatus(account.status));
+}
+
 export function parseUsdcAmount(value: string): BN {
   const amount = parseUsdcAmountAllowZero(value);
   if (amount.lte(new BN(0))) throw new Error("USDC amount must be greater than zero.");

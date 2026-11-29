@@ -1,9 +1,28 @@
 import { describe, expect, it } from "vitest";
 import {
+  filterCancelledPools,
+  isCancelledPoolStatus,
   parseUsdcAmount,
   parseUsdcAmountAllowZero,
   validateContributionAmount,
 } from "@/lib/pool-utils";
+
+describe("cancelled opportunity pools", () => {
+  it.each(["cancelled", "canceled", { cancelled: {} }, { canceled: {} }])(
+    "recognizes cancelled status %o",
+    (status) => {
+      expect(isCancelledPoolStatus(status)).toBe(true);
+    },
+  );
+
+  it("keeps every non-cancelled pool available", () => {
+    const open = { account: { status: { open: {} } } };
+    const settled = { account: { status: { settled: {} } } };
+    const cancelled = { account: { status: { cancelled: {} } } };
+
+    expect(filterCancelledPools([open, settled, cancelled])).toEqual([open, settled]);
+  });
+});
 
 describe("USDC pool amount validation", () => {
   it("converts six-decimal USDC exactly to base units", () => {
