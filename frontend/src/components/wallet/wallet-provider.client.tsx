@@ -7,7 +7,7 @@ import {
   WalletProvider as AdapterWalletProvider,
   useWallet,
 } from "@solana/wallet-adapter-react";
-import { supabase } from "@/integrations/supabase/client";
+import { clearWalletAuthSession } from "@/lib/wallet-session-cleanup";
 
 export function WalletProviderClient({ children }: { children: ReactNode }) {
   const wallets = useMemo(
@@ -37,8 +37,8 @@ function WalletSessionMonitor() {
     const previous = lastAddress.current;
     lastAddress.current = address;
     if (previous && previous !== address) {
-      void supabase.auth.signOut().then(({ error }) => {
-        if (error) console.error("Could not clear the previous wallet session.", error);
+      void clearWalletAuthSession().catch((error: unknown) => {
+        console.error("Could not clear the previous wallet session.", error);
       });
     }
   }, [publicKey]);
