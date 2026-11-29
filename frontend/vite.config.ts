@@ -11,12 +11,13 @@ export default defineConfig(({ command, mode }) => {
   const viteEnvironment = loadEnv(mode, process.cwd(), "VITE_");
 
   return {
-    define: Object.fromEntries(
-      Object.entries(viteEnvironment).map(([key, value]) => [
+    define: Object.fromEntries([
+      ...Object.entries(viteEnvironment).map(([key, value]) => [
         `import.meta.env.${key}`,
         JSON.stringify(value),
       ]),
-    ),
+      ["import.meta.env.VERCEL_ENV", JSON.stringify(process.env.VERCEL_ENV ?? "")],
+    ]),
     envPrefix: ["VITE_", "NEXT_PUBLIC_"],
     server: {
       host: "::",

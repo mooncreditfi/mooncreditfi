@@ -21,6 +21,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { getMoonCreditProfile } from "@/lib/account-profile";
 import { SOLANA_NETWORK, MOONCREDIT_USDC_MINT } from "@/lib/platform-capabilities";
 import { createSolanaSignInMessage } from "@/lib/solana-sign-in-message";
+import { getWalletSignInOrigin } from "@/lib/wallet-sign-in-origin";
+import { clearWalletAuthSession, waitForWalletAuthCleanup } from "@/lib/wallet-session-cleanup";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -167,7 +169,17 @@ export function WalletConnectButtonClient({
     }
     setBusy(true);
     try {
-      const url = new URL(window.location.href);
+      await waitForWalletAuthCleanup();
+      if (addressRef.current !== address) {
+        throw new Error("The connected wallet changed. Please try signing in again.");
+      }
+      const url = new URL(
+        getWalletSignInOrigin(
+          window.location.origin,
+          import.meta.env.DEV,
+          import.meta.env.VERCEL_ENV ?? "",
+        ),
+      );
       const message = createSolanaSignInMessage({
         domain: url.host,
         uri: url.origin,
@@ -188,11 +200,7 @@ export function WalletConnectButtonClient({
       if (!data.session || !data.user)
         throw new Error("Supabase Auth did not return a signed-in user session.");
       if (addressRef.current !== address) {
-        const { error: signOutError } = await supabase.auth.signOut();
-        if (signOutError)
-          throw new Error(
-            `Wallet changed during sign-in and the session could not be cleared: ${signOutError.message}`,
-          );
+        await clearWalletAuthSession();
         throw new Error("The connected wallet changed during sign-in. Please try again.");
       }
       toast.success("Wallet authenticated.");
@@ -213,9 +221,12 @@ export function WalletConnectButtonClient({
   }
 
   async function signOut() {
-    const { error } = await supabase.auth.signOut();
-    if (error) toast.error(error.message);
-    else toast.success("Signed out.");
+    try {
+      await clearWalletAuthSession();
+      toast.success("Signed out.");
+    } catch (error) {
+      toast.error(errorText(error));
+    }
   }
   function chooseWallet(walletName: string) {
     const selectedWallet = wallets.find((item) => item.adapter.name === walletName);
