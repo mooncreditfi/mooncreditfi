@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { CircleAlert, LockKeyhole } from "lucide-react";
 import { Workspace, WorkspaceTitle } from "@/components/workspace";
+import { WalletConnectButton } from "@/components/wallet/wallet-connect";
 import { supabase } from "@/integrations/supabase/client";
 import { getMoonCreditProfile } from "@/lib/account-profile";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -41,7 +42,8 @@ function WalletAccess() {
           Sign in once with your wallet to access all workspaces enabled on your profile. This
           signature verifies your identity; it does not authorize a blockchain transaction.
         </p>
-        <p>Use the wallet control in the page header to connect and sign in.</p>
+        <p>Connect your wallet here or from the page header, then sign in securely.</p>
+        <WalletConnectButton buttonLabel="Sign in with wallet" inline />
       </div>
       <p className="risk-note">
         <CircleAlert />

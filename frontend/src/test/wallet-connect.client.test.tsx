@@ -38,6 +38,14 @@ describe("WalletConnectButtonClient", () => {
     expect(screen.getByRole("button", { name: "Open wallet details" })).toBeInTheDocument();
   });
 
+  it("supports a labeled inline sign-in control", () => {
+    render(<WalletConnectButtonClient buttonLabel="Sign in with wallet" inline />);
+
+    const button = screen.getByRole("button", { name: "Sign in with wallet" });
+    expect(button).toHaveClass("wallet-inline-trigger");
+    expect(screen.getByText("Sign in with wallet")).toBeVisible();
+  });
+
   it("opens the connected wallet details with address controls", () => {
     render(<WalletConnectButtonClient />);
 

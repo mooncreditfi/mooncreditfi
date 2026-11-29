@@ -7,10 +7,17 @@ import { useWalletRuntimeReady } from "./wallet-runtime-context";
 
 const loadWalletConnect = createClientOnlyFn(() => import("./wallet-connect.client"));
 
-type WalletConnectButtonProps = { requireAuthentication?: boolean; showBalance?: boolean };
+type WalletConnectButtonProps = {
+  requireAuthentication?: boolean;
+  showBalance?: boolean;
+  buttonLabel?: string;
+  inline?: boolean;
+};
 export function WalletConnectButton({
   requireAuthentication = true,
   showBalance = false,
+  buttonLabel,
+  inline = false,
 }: WalletConnectButtonProps) {
   const ready = useWalletRuntimeReady();
   const { user, loading } = useAuth();
@@ -41,13 +48,24 @@ export function WalletConnectButton({
         authenticated={Boolean(user)}
         requireAuthentication={requireAuthentication}
         showBalance={showBalance}
+        buttonLabel={buttonLabel}
+        inline={inline}
       />
     );
   return (
-    <Button type="button" variant="gold" disabled className="wallet-mobile-trigger">
+    <Button
+      type="button"
+      variant="gold"
+      disabled
+      className={`wallet-mobile-trigger${inline ? " wallet-inline-trigger" : ""}`}
+    >
       {loadFailed ? <Wallet /> : <Loader2 className="animate-spin" />}
       <span className="wallet-trigger-label">
-        {loadFailed ? "Wallet unavailable" : loading ? "Restoring session…" : "Loading wallet…"}
+        {loadFailed
+          ? "Wallet unavailable"
+          : loading
+            ? "Restoring session…"
+            : (buttonLabel ?? "Loading wallet…")}
       </span>
     </Button>
   );

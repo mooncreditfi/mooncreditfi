@@ -4,6 +4,10 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  CircleHelp,
+  House,
+  Info,
+  Layers3,
   Menu,
   X,
   Play,
@@ -15,6 +19,8 @@ import {
   LockKeyhole,
   FileCheck2,
   Network,
+  Workflow,
+  type LucideIcon,
 } from "lucide-react";
 import { SiSolana } from "react-icons/si";
 import aboutVideo from "@/assets/gif.mp4";
@@ -34,6 +40,15 @@ import {
   securityPrinciples,
   faqs,
 } from "@/components/mooncredit-content";
+
+const navigationIcons = {
+  home: House,
+  about: Info,
+  features: Layers3,
+  "how-it-works": Workflow,
+  security: ShieldCheck,
+  faq: CircleHelp,
+};
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -70,10 +85,10 @@ function Brand() {
 function SolanaMark() {
   return <SiSolana className="solana-mark" aria-hidden="true" />;
 }
-function Eyebrow({ children }: { children: React.ReactNode }) {
+function Eyebrow({ children, icon: Icon }: { children: React.ReactNode; icon: LucideIcon }) {
   return (
     <div className="eyebrow">
-      <span className="gold-text">✦</span>
+      <Icon className="eyebrow-icon" aria-hidden="true" />
       {children}
     </div>
   );
@@ -127,16 +142,20 @@ function Index() {
             <Brand />
           </a>
           <nav className="header-links" aria-label="Main navigation">
-            {navigation.map(([label, id]) => (
-              <a
-                href={`#${id}`}
-                key={id}
-                className={active === id ? "active" : ""}
-                aria-current={active === id ? "location" : undefined}
-              >
-                {label}
-              </a>
-            ))}
+            {navigation.map(([label, id]) => {
+              const Icon = navigationIcons[id];
+              return (
+                <a
+                  href={`#${id}`}
+                  key={id}
+                  className={active === id ? "active" : ""}
+                  aria-current={active === id ? "location" : undefined}
+                >
+                  <Icon aria-hidden="true" />
+                  {label}
+                </a>
+              );
+            })}
           </nav>
           <div className="header-actions shrink-0">
             <WalletConnectButton showBalance />
@@ -155,11 +174,21 @@ function Index() {
         </div>
         {menuOpen && (
           <nav id="mobile-navigation" className="mobile-menu" aria-label="Mobile navigation">
-            {navigation.map(([label, id]) => (
-              <a href={`#${id}`} key={id} onClick={() => setMenuOpen(false)}>
-                {label}
-              </a>
-            ))}
+            {navigation.map(([label, id]) => {
+              const Icon = navigationIcons[id];
+              return (
+                <a
+                  href={`#${id}`}
+                  key={id}
+                  className={active === id ? "active" : ""}
+                  aria-current={active === id ? "location" : undefined}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <Icon aria-hidden="true" />
+                  {label}
+                </a>
+              );
+            })}
           </nav>
         )}
       </header>
@@ -167,10 +196,13 @@ function Index() {
         <section className="hero" id="home">
           <div className="container-wide hero-grid">
             <div className="hero-copy">
+              <Eyebrow icon={Handshake}>Trust-led Mudarabah finance</Eyebrow>
               <h1>
                 Decentralized
                 <br />
-                <span className="gold-text">Business Financing on Solana</span>
+                <span className="gold-text">
+                  Business Financing on <span className="hero-solana">Solana</span>
+                </span>
               </h1>
               <p className="hero-description">
                 Connecting African businesses with ethical investors through transparent profit
@@ -222,6 +254,10 @@ function Index() {
               />
               <div className="visual-panel">
                 <Handshake />
+                <div>
+                  <strong>Trust before capital</strong>
+                  <span>Clear terms · accountable records</span>
+                </div>
               </div>
             </div>
           </div>
@@ -254,7 +290,7 @@ function Index() {
         <section id="about" className="section">
           <div className="container-wide about-grid">
             <div className="about-copy reveal">
-              <Eyebrow>About</Eyebrow>
+              <Eyebrow icon={Info}>About</Eyebrow>
               <h2 className="section-heading">
                 Finance Built
                 <br />
@@ -293,7 +329,7 @@ function Index() {
           <div className="container-wide">
             <div className="section-top reveal">
               <div>
-                <Eyebrow>Platform</Eyebrow>
+                <Eyebrow icon={Layers3}>Platform</Eyebrow>
                 <h2 className="section-heading">
                   Shared <span className="gold-text">Opportunity.</span>
                 </h2>
@@ -319,7 +355,7 @@ function Index() {
         <section id="how-it-works" className="section">
           <div className="container-wide">
             <div className="center-heading reveal">
-              <Eyebrow>How it works</Eyebrow>
+              <Eyebrow icon={Workflow}>How it works</Eyebrow>
               <h2 className="section-heading">
                 From Trust to <span className="gold-text">Capital.</span>
               </h2>
@@ -360,7 +396,7 @@ function Index() {
           <div className="container-wide">
             <div className="security-grid">
               <div className="reveal">
-                <Eyebrow>Security & transparency</Eyebrow>
+                <Eyebrow icon={ShieldCheck}>Security & transparency</Eyebrow>
                 <h2 className="section-heading">
                   Trust Should Be
                   <br />
@@ -404,7 +440,7 @@ function Index() {
         <section id="ecosystem" className="section">
           <div className="container-wide">
             <div className="center-heading reveal">
-              <Eyebrow>Technology</Eyebrow>
+              <Eyebrow icon={Network}>Technology</Eyebrow>
               <h2 className="section-heading">
                 Built on Open <span className="gold-text">Foundations.</span>
               </h2>
@@ -437,7 +473,7 @@ function Index() {
         <section id="faq" className="section faq-section">
           <div className="container-wide faq-grid">
             <div className="reveal">
-              <Eyebrow>FAQ</Eyebrow>
+              <Eyebrow icon={CircleHelp}>FAQ</Eyebrow>
               <h2 className="section-heading">
                 Good Questions.
                 <br />
@@ -449,7 +485,7 @@ function Index() {
                 <ArrowUpRight size={15} />
               </Button>
             </div>
-            <Accordion type="single" collapsible className="reveal">
+            <Accordion type="single" collapsible className="faq-accordion reveal">
               {faqs.map((faq, i) => (
                 <AccordionItem value={`faq-${i}`} key={faq.question}>
                   <AccordionTrigger className="faq-question">{faq.question}</AccordionTrigger>
@@ -462,7 +498,7 @@ function Index() {
         <section className="final-cta">
           <div className="container-wide cta-row reveal">
             <div>
-              <Eyebrow>Start with trust</Eyebrow>
+              <Eyebrow icon={Handshake}>Start with trust</Eyebrow>
               <h2>
                 Unlock <span className="gold-text">Opportunity.</span>
               </h2>
