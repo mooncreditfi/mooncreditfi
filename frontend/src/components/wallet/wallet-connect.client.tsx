@@ -1,4 +1,3 @@
-import "./wallet-details-styles";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { LAMPORTS_PER_SOL, PublicKey } from "@solana/web3.js";
@@ -35,6 +34,8 @@ type WalletConnectProps = {
   authenticated?: boolean;
   requireAuthentication?: boolean;
   showBalance?: boolean;
+  buttonLabel?: string;
+  inline?: boolean;
 };
 
 const walletLinks: Record<string, string> = {
@@ -66,6 +67,8 @@ export function WalletConnectButtonClient({
   authenticated = false,
   requireAuthentication = true,
   showBalance = false,
+  buttonLabel,
+  inline = false,
 }: WalletConnectProps) {
   const navigate = useNavigate();
   const { connection } = useConnection();
@@ -240,13 +243,13 @@ export function WalletConnectButtonClient({
         <Button
           type="button"
           variant="wallet"
-          className="wallet-mobile-trigger"
+          className={`wallet-mobile-trigger${inline ? " wallet-inline-trigger" : ""}`}
           onClick={() => setOpen(true)}
-          aria-label="Open wallet details"
+          aria-label={buttonLabel ?? "Open wallet details"}
         >
           <WalletIcon aria-hidden="true" />
           <span className="wallet-trigger-label">
-            {authenticated ? shortAddress(address) : "Wallet"}
+            {buttonLabel ?? (authenticated ? shortAddress(address) : "Wallet")}
           </span>
           {authenticated && <span className="wallet-auth-dot" aria-label="Authenticated" />}
         </Button>
@@ -254,14 +257,14 @@ export function WalletConnectButtonClient({
         <Button
           type="button"
           variant="gold"
-          className="wallet-mobile-trigger"
+          className={`wallet-mobile-trigger${inline ? " wallet-inline-trigger" : ""}`}
           onClick={() => setOpen(true)}
           disabled={connecting}
-          aria-label="Connect wallet"
+          aria-label={buttonLabel ?? "Connect wallet"}
         >
           {connecting ? <Loader2 className="animate-spin" /> : <WalletIcon />}
           <span className="wallet-trigger-label">
-            {connecting ? "Connecting…" : "Connect wallet"}
+            {connecting ? "Connecting…" : (buttonLabel ?? "Connect wallet")}
           </span>
         </Button>
       )}
