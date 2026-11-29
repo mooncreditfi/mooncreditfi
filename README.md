@@ -105,6 +105,9 @@ preview](frontend/src/assets/Screenshot%202026-11-25%20175942.png)
 *Administration workspace preview. Proposal review and settlement
 workflows are not yet fully connected in the app.*
 
+<img width="1345" height="630" alt="1000666260" src="https://github.com/user-attachments/assets/2ad6e54f-5520-4658-91f9-c88571036156" />
+
+
 ## The problem
 
 Small businesses and early-stage entrepreneurs can struggle to access
