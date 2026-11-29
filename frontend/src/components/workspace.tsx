@@ -14,6 +14,7 @@ import {
   Menu,
   Search,
   ShieldCheck,
+  UserRound,
   X,
 } from "lucide-react";
 import { SiSolana } from "react-icons/si";
@@ -125,6 +126,15 @@ export function Workspace({ children }: { children: ReactNode }) {
                   Entrepreneur
                 </Link>
               ),
+            )}
+            {signedIn && roles.length === 0 && (
+              <Link
+                to="/onboarding"
+                className={location.pathname === "/onboarding" ? "selected" : ""}
+              >
+                <UserRound />
+                Create profile
+              </Link>
             )}
           </div>
           <div className="workspace-nav-group">
