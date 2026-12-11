@@ -243,23 +243,6 @@ function Index() {
                 </div>
               </div>
             </div>
-            <div className="hero-visual">
-              <img
-                className="hero-art"
-                src="/mooncredit-finance.svg"
-                width="1672"
-                height="941"
-                fetchPriority="high"
-                alt="Illustrative violet finance dashboard, gold Solana-inspired coins and a glowing architectural crescent"
-              />
-              <div className="visual-panel">
-                <Handshake />
-                <div>
-                  <strong>Trust before capital</strong>
-                  <span>Clear terms · accountable records</span>
-                </div>
-              </div>
-            </div>
           </div>
         </section>
         <div className="principle-band">

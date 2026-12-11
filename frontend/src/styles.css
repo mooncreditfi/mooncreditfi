@@ -240,7 +240,12 @@
 .hero {
   position: relative;
   padding-top: 88px;
-  background: var(--hero-wash);
+  background-color: #080f31;
+  background-image:
+    linear-gradient(90deg, rgba(6, 11, 38, 0.92) 0%, rgba(6, 11, 38, 0.72) 42%, rgba(6, 11, 38, 0.12) 72%, rgba(6, 11, 38, 0.05) 100%),
+    url("/hero-africa-network.svg");
+  background-position: center;
+  background-size: cover;
   isolation: isolate;
 }
 .hero::after {
@@ -256,7 +261,7 @@
 .hero-grid {
   min-height: min(720px, calc(100svh - 88px));
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
+  grid-template-columns: 1fr;
   align-items: center;
   gap: 12px;
   position: relative;
