@@ -18,7 +18,9 @@ import {
 import { SiSolana } from "react-icons/si";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/components/auth-provider";
 import { getMoonCreditProfile } from "@/lib/account-profile";
+import { isWalletAuthenticatedUser } from "@/lib/wallet-auth";
 import { SOLANA_NETWORK, MOONCREDIT_USDC_MINT } from "@/lib/platform-capabilities";
 import { createSolanaSignInMessage } from "@/lib/solana-sign-in-message";
 import { getWalletSignInOrigin } from "@/lib/wallet-sign-in-origin";
@@ -33,7 +35,6 @@ import {
 } from "@/components/ui/dialog";
 
 type WalletConnectProps = {
-  authenticated?: boolean;
   requireAuthentication?: boolean;
   showBalance?: boolean;
   buttonLabel?: string;
@@ -66,13 +67,13 @@ function errorText(error: unknown) {
 }
 
 export function WalletConnectButtonClient({
-  authenticated = false,
   requireAuthentication = true,
   showBalance = false,
   buttonLabel,
   inline = false,
 }: WalletConnectProps) {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const { connection } = useConnection();
   const walletState = useWallet();
   const { wallets, wallet, publicKey, connected, connecting, select, connect, disconnect } =
@@ -86,6 +87,7 @@ export function WalletConnectButtonClient({
   const [usdcAccountMissing, setUsdcAccountMissing] = useState(false);
   const [balanceError, setBalanceError] = useState<string | null>(null);
   const address = publicKey?.toBase58();
+  const authenticated = isWalletAuthenticatedUser(user, address);
   const addressRef = useRef(address);
 
   useEffect(() => {
@@ -177,7 +179,7 @@ export function WalletConnectButtonClient({
         getWalletSignInOrigin(
           window.location.origin,
           import.meta.env.DEV,
-          import.meta.env.VERCEL_ENV ?? "",
+          import.meta.env["VERCEL_ENV"] ?? "",
         ),
       );
       const message = createSolanaSignInMessage({

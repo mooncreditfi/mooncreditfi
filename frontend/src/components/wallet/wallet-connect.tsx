@@ -20,10 +20,10 @@ export function WalletConnectButton({
   inline = false,
 }: WalletConnectButtonProps) {
   const ready = useWalletRuntimeReady();
-  const { user, loading } = useAuth();
-  const [ClientButton, setClientButton] = useState<ComponentType<
-    WalletConnectButtonProps & { authenticated: boolean }
-  > | null>(null);
+  const { loading } = useAuth();
+  const [ClientButton, setClientButton] = useState<ComponentType<WalletConnectButtonProps> | null>(
+    null,
+  );
   const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
@@ -45,10 +45,9 @@ export function WalletConnectButton({
   if (ClientButton)
     return (
       <ClientButton
-        authenticated={Boolean(user)}
         requireAuthentication={requireAuthentication}
         showBalance={showBalance}
-        buttonLabel={buttonLabel}
+        {...(buttonLabel === undefined ? {} : { buttonLabel })}
         inline={inline}
       />
     );

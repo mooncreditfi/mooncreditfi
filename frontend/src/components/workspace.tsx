@@ -57,6 +57,9 @@ export function Workspace({ children }: { children: ReactNode }) {
   const [AuthorityAdminLink, setAuthorityAdminLink] = useState<ComponentType | null>(null);
   const location = useLocation();
   const walletRuntimeReady = useWalletRuntimeReady();
+  const showWalletControl = ["/dashboard", "/entrepreneur", "/pools", "/admin"].includes(
+    location.pathname,
+  );
   const navigationRoles: MoonCreditRole[] = signedIn ? roles : ["investor", "entrepreneur"];
   useEffect(() => {
     const {
@@ -150,6 +153,13 @@ export function Workspace({ children }: { children: ReactNode }) {
               <Search />
               Opportunities
             </Link>
+            <Link
+              to="/businesses"
+              className={location.pathname.startsWith("/businesses") ? "selected" : ""}
+            >
+              <Building2 />
+              Businesses
+            </Link>
             <Link to="/pools" className={location.pathname === "/pools" ? "selected" : ""}>
               <Handshake />
               Pool activity
@@ -193,7 +203,12 @@ export function Workspace({ children }: { children: ReactNode }) {
             </span>
           </div>
           <div className="workspace-header-actions">
-            <WalletConnectButton requireAuthentication={!signedIn} showBalance />
+            {showWalletControl && <WalletConnectButton requireAuthentication={false} showBalance />}
+            {!signedIn && (
+              <Button asChild variant="wallet">
+                <Link to="/auth">Sign in</Link>
+              </Button>
+            )}
             {signedIn && (
               <Button
                 variant="wallet"

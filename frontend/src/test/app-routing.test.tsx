@@ -14,4 +14,14 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("keeps opportunity and public business routes outside the authenticated layout", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    for (const path of ["/opportunities", "/businesses", "/businesses/example"]) {
+      const matches = router.matchRoutes(path);
+      expect(matches.map((match) => match.routeId)).not.toContain("/_authenticated");
+      expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+    }
+  });
 });
