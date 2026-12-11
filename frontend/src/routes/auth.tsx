@@ -83,50 +83,56 @@ function AccountAccess() {
         title="Account access"
         description="Sign in to your MoonCreditFi account. You can explore opportunities without an account or wallet."
       />
-      <div className="workspace-empty workspace-auth-card">
-        <div className="icon-tile">
-          <Mail />
-        </div>
-        <h2>Continue with email</h2>
-        {sentTo ? (
-          <p role="status">
-            A secure sign-in link was sent to <strong>{sentTo}</strong>. Open it on this device to
-            continue. No wallet is needed.
+      <div className="account-access-grid">
+        <section className="account-access-card">
+          <div className="icon-tile">
+            <Mail />
+          </div>
+          <h2>Continue with email</h2>
+          <p className="account-access-description">
+            Get a secure sign-in link. No wallet is needed for your MoonCreditFi account.
           </p>
-        ) : (
-          <form className="workspace-auth-form" onSubmit={(event) => void sendSignInLink(event)}>
-            <label>
-              <span>Email address</span>
-              <input
-                type="email"
-                name="email"
-                autoComplete="email"
-                required
-                maxLength={254}
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-              />
-            </label>
-            <Button type="submit" variant="gold" disabled={busy}>
-              {busy ? <Loader2 className="animate-spin" /> : <Mail />}
-              {busy ? "Sending link…" : "Email me a sign-in link"}
-            </Button>
-          </form>
-        )}
-        <div className="auth-method-divider" aria-hidden="true">
-          or
-        </div>
-        <div className="icon-tile">
-          <LockKeyhole />
-        </div>
-        <h2>Sign in with a Solana wallet</h2>
-        <p>
-          Wallet sign-in verifies control of your wallet. Connecting a wallet for an on-chain action
-          does not require signing in to an application account.
-        </p>
-        <WalletConnectButton buttonLabel="Sign in with wallet" inline />
+          {sentTo ? (
+            <p className="account-access-confirmation" role="status">
+              A secure sign-in link was sent to <strong>{sentTo}</strong>. Open it on this device to
+              continue.
+            </p>
+          ) : (
+            <form className="workspace-auth-form" onSubmit={(event) => void sendSignInLink(event)}>
+              <label>
+                <span>Email address</span>
+                <input
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  required
+                  maxLength={254}
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                />
+              </label>
+              <Button type="submit" variant="gold" disabled={busy}>
+                {busy ? <Loader2 className="animate-spin" /> : <Mail />}
+                {busy ? "Sending link…" : "Email me a sign-in link"}
+              </Button>
+            </form>
+          )}
+        </section>
+        <section className="account-access-card">
+          <div className="icon-tile">
+            <LockKeyhole />
+          </div>
+          <h2>Sign in with a Solana wallet</h2>
+          <p className="account-access-description">
+            Wallet sign-in verifies control of your wallet. Connecting a wallet for an on-chain
+            action is separate from application sign-in.
+          </p>
+          <div className="wallet-auth-action">
+            <WalletConnectButton buttonLabel="Sign in with wallet" inline />
+          </div>
+        </section>
       </div>
-      <p className="risk-note">
+      <p className="risk-note account-access-note">
         <CircleAlert />
         Email sign-in uses the existing Supabase Auth project. Wallet connection and application
         sign-in are separate; never share a recovery phrase or private key.

@@ -242,7 +242,13 @@
   padding-top: 88px;
   background-color: #080f31;
   background-image:
-    linear-gradient(90deg, rgba(6, 11, 38, 0.92) 0%, rgba(6, 11, 38, 0.72) 42%, rgba(6, 11, 38, 0.12) 72%, rgba(6, 11, 38, 0.05) 100%),
+    linear-gradient(
+      90deg,
+      rgba(6, 11, 38, 0.92) 0%,
+      rgba(6, 11, 38, 0.72) 42%,
+      rgba(6, 11, 38, 0.12) 72%,
+      rgba(6, 11, 38, 0.05) 100%
+    ),
     url("/hero-africa-network.png");
   background-position: center;
   background-size: cover;
@@ -508,7 +514,11 @@
 .features-section {
   border-block: 1px solid var(--border);
   background:
-    radial-gradient(ellipse at 12% 0%, color-mix(in oklch, var(--primary) 10%, transparent), transparent 40%),
+    radial-gradient(
+      ellipse at 12% 0%,
+      color-mix(in oklch, var(--primary) 10%, transparent),
+      transparent 40%
+    ),
     color-mix(in oklch, var(--card) 36%, var(--background));
 }
 .feature-grid {
@@ -517,7 +527,11 @@
   gap: 18px;
 }
 .feature-card {
-  background: linear-gradient(155deg, color-mix(in oklch, var(--card) 96%, var(--primary)), var(--card) 60%);
+  background: linear-gradient(
+    155deg,
+    color-mix(in oklch, var(--card) 96%, var(--primary)),
+    var(--card) 60%
+  );
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 26px;
@@ -707,7 +721,11 @@
   border: 1px solid var(--border);
   border-radius: 50%;
   position: relative;
-  background: radial-gradient(circle, color-mix(in oklch, var(--primary) 14%, transparent), transparent 68%);
+  background: radial-gradient(
+    circle,
+    color-mix(in oklch, var(--primary) 14%, transparent),
+    transparent 68%
+  );
   box-shadow: 0 0 70px color-mix(in oklch, var(--primary) 10%, transparent);
 }
 .security-rings::before,
@@ -872,7 +890,11 @@
 .final-cta {
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 85% 50%, color-mix(in oklch, var(--primary) 17%, transparent), transparent 42%),
+    radial-gradient(
+      ellipse at 85% 50%,
+      color-mix(in oklch, var(--primary) 17%, transparent),
+      transparent 42%
+    ),
     var(--cta-wash);
   border-block: 1px solid var(--border);
   padding-block: 72px;
@@ -3294,27 +3316,54 @@
   border-radius: 16px;
   background: var(--card);
 }
-.workspace-auth-card {
-  min-height: 310px;
-  margin-top: 14px;
+.account-access-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: min(100%, 920px);
+  margin: 0 auto;
+}
+.account-access-card {
+  display: flex;
+  min-width: 0;
+  min-height: 320px;
+  flex-direction: column;
+  align-items: flex-start;
   border: 1px solid var(--border);
   border-radius: 18px;
   background:
     radial-gradient(
-      ellipse at 50% 0%,
-      color-mix(in oklch, var(--primary) 16%, transparent),
-      transparent 58%
+      ellipse at 10% 0%,
+      color-mix(in oklch, var(--primary) 13%, transparent),
+      transparent 55%
     ),
     var(--card);
+  padding: clamp(24px, 3vw, 34px);
 }
-.workspace-auth-card > button {
-  min-width: 190px;
+.account-access-card .icon-tile {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 22px;
+}
+.account-access-card h2 {
+  margin: 0 0 8px;
+  color: var(--foreground);
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.account-access-description {
+  min-height: 48px;
+  margin: 0 0 22px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.7;
 }
 .workspace-auth-form {
   display: grid;
-  width: min(100%, 380px);
+  width: 100%;
   gap: 12px;
-  margin: 0 auto;
+  margin-top: auto;
 }
 .workspace-auth-form label {
   display: grid;
@@ -3335,31 +3384,38 @@
 .workspace-auth-form .button {
   min-height: 44px;
 }
-.auth-method-divider {
+.account-access-confirmation {
+  margin-top: auto;
+  border: 1px solid color-mix(in oklch, var(--success) 38%, var(--border));
+  border-radius: 10px;
+  background: color-mix(in oklch, var(--success) 8%, transparent);
+  padding: 14px;
+  color: var(--foreground);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.wallet-auth-action {
   display: flex;
-  align-items: center;
+  width: 100%;
+  justify-content: flex-start;
+  margin-top: auto;
+}
+.account-access-card .wallet-inline-trigger {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
   justify-content: center;
-  gap: 12px;
-  width: min(100%, 380px);
-  margin: 20px auto;
-  color: var(--muted-foreground);
-  font-size: 11px;
-}
-.auth-method-divider::before,
-.auth-method-divider::after {
-  height: 1px;
-  flex: 1;
-  background: var(--border);
-  content: "";
-}
-.workspace-auth-card .wallet-inline-trigger {
-  width: auto;
-  min-width: 190px;
-  height: 46px;
   padding-inline: 18px;
 }
-.workspace-auth-card .wallet-inline-trigger .wallet-trigger-label {
+.account-access-card .wallet-inline-trigger .wallet-trigger-label {
   display: inline;
+}
+.account-access-note {
+  width: min(100%, 920px);
+  margin: 24px auto 0;
+  padding-top: 16px;
+  color: var(--muted-foreground);
+  font-size: 10px;
 }
 @media (max-width: 767px) {
   .contribution-wallet-prompt {
@@ -3370,7 +3426,22 @@
   .workspace-auth-form .button {
     width: 100%;
   }
-  .workspace-auth-card .wallet-inline-trigger {
+  .account-access-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .account-access-card {
+    min-height: 0;
+    padding: 22px;
+  }
+  .account-access-card .icon-tile {
+    margin-bottom: 16px;
+  }
+  .account-access-description {
+    min-height: 0;
+    margin-bottom: 18px;
+  }
+  .account-access-card .wallet-inline-trigger {
     width: 100%;
   }
   .workspace-dashboard-title {
