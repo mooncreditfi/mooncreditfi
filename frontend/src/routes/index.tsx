@@ -197,11 +197,9 @@ function Index() {
           <div className="container-wide hero-grid">
             <div className="hero-copy">
               <h1>
-                Decentralized
+                Ethical Financing
                 <br />
-                <span className="gold-text">
-                  Business Financing on <span className="hero-solana">Solana</span>
-                </span>
+                <span className="gold-text">for African Businesses</span>
               </h1>
               <p className="hero-description">
                 Connecting African businesses with ethical investors through transparent profit
