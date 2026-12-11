@@ -202,8 +202,8 @@ function Index() {
                 <span className="gold-text">for African Businesses</span>
               </h1>
               <p className="hero-description">
-                Connecting African businesses with ethical investors through transparent profit
-                sharing.
+                Connecting African businesses with capital providers through transparent,
+                Shariah-aligned profit-sharing.
               </p>
               <div className="hero-buttons">
                 <Button asChild variant="gold">
