@@ -19,6 +19,8 @@ import { Route as OpportunitiesRouteImport } from './routes/opportunities'
 import { Route as PoolsRouteImport } from './routes/pools'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedReadinessRouteImport } from './routes/_authenticated/readiness'
+import { Route as BusinessesIndexRouteImport } from './routes/businesses/index'
+import { Route as BusinessesBusinessIdRouteImport } from './routes/businesses/$businessId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -69,6 +71,16 @@ const AuthenticatedReadinessRoute = AuthenticatedReadinessRouteImport.update({
   path: '/readiness',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const BusinessesIndexRoute = BusinessesIndexRouteImport.update({
+  id: '/businesses/',
+  path: '/businesses/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BusinessesBusinessIdRoute = BusinessesBusinessIdRouteImport.update({
+  id: '/businesses/$businessId',
+  path: '/businesses/$businessId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -80,6 +92,8 @@ export interface FileRoutesByFullPath {
   '/pools': typeof PoolsRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/readiness': typeof AuthenticatedReadinessRoute
+  '/businesses/$businessId': typeof BusinessesBusinessIdRoute
+  '/businesses/': typeof BusinessesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -91,6 +105,8 @@ export interface FileRoutesByTo {
   '/pools': typeof PoolsRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/readiness': typeof AuthenticatedReadinessRoute
+  '/businesses/$businessId': typeof BusinessesBusinessIdRoute
+  '/businesses': typeof BusinessesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -104,6 +120,8 @@ export interface FileRoutesById {
   '/pools': typeof PoolsRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/readiness': typeof AuthenticatedReadinessRoute
+  '/businesses/$businessId': typeof BusinessesBusinessIdRoute
+  '/businesses/': typeof BusinessesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -117,6 +135,8 @@ export interface FileRouteTypes {
     | '/pools'
     | '/onboarding'
     | '/readiness'
+    | '/businesses/$businessId'
+    | '/businesses/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -128,6 +148,8 @@ export interface FileRouteTypes {
     | '/pools'
     | '/onboarding'
     | '/readiness'
+    | '/businesses/$businessId'
+    | '/businesses'
   id:
     | '__root__'
     | '/'
@@ -140,6 +162,8 @@ export interface FileRouteTypes {
     | '/pools'
     | '/_authenticated/onboarding'
     | '/_authenticated/readiness'
+    | '/businesses/$businessId'
+    | '/businesses/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -151,6 +175,8 @@ export interface RootRouteChildren {
   EntrepreneurRoute: typeof EntrepreneurRoute
   OpportunitiesRoute: typeof OpportunitiesRoute
   PoolsRoute: typeof PoolsRoute
+  BusinessesBusinessIdRoute: typeof BusinessesBusinessIdRoute
+  BusinessesIndexRoute: typeof BusinessesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -225,6 +251,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedReadinessRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/businesses/': {
+      id: '/businesses/'
+      path: '/businesses'
+      fullPath: '/businesses/'
+      preLoaderRoute: typeof BusinessesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/businesses/$businessId': {
+      id: '/businesses/$businessId'
+      path: '/businesses/$businessId'
+      fullPath: '/businesses/$businessId'
+      preLoaderRoute: typeof BusinessesBusinessIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -250,6 +290,8 @@ const rootRouteChildren: RootRouteChildren = {
   EntrepreneurRoute: EntrepreneurRoute,
   OpportunitiesRoute: OpportunitiesRoute,
   PoolsRoute: PoolsRoute,
+  BusinessesBusinessIdRoute: BusinessesBusinessIdRoute,
+  BusinessesIndexRoute: BusinessesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

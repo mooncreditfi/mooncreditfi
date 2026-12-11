@@ -104,6 +104,7 @@ export function WorkspaceFeatureContent({
     const category = String(form.get("category") ?? "").trim();
     const city = String(form.get("city") ?? "").trim();
     const country = String(form.get("country") ?? "").trim();
+    const visibility = String(form.get("visibility") ?? "private");
     if (!name) return;
     setLoading(true);
     const { error } = await supabase.from("businesses").insert({
@@ -113,6 +114,7 @@ export function WorkspaceFeatureContent({
       category: category || null,
       city: city || null,
       country: country || null,
+      visibility: visibility === "public" ? "public" : "private",
     });
     setLoading(false);
     if (error) {
@@ -121,6 +123,26 @@ export function WorkspaceFeatureContent({
     }
     formElement.reset();
     toast.success("Business profile saved.");
+    await loadRecords();
+  }
+
+  async function toggleBusinessVisibility(business: Tables<"businesses">) {
+    if (!user) return;
+    const visibility = business.visibility === "public" ? "private" : "public";
+    const { error } = await supabase
+      .from("businesses")
+      .update({ visibility })
+      .eq("id", business.id)
+      .eq("owner_user_id", user.id)
+      .select("id")
+      .single();
+    if (error) {
+      toast.error(`Could not update business visibility: ${error.message}`);
+      return;
+    }
+    toast.success(
+      visibility === "public" ? "Business profile published." : "Business profile hidden.",
+    );
     await loadRecords();
   }
 
@@ -365,8 +387,8 @@ export function WorkspaceFeatureContent({
           <form className="onboarding-card" onSubmit={(event) => void createBusiness(event)}>
             <h2>Create a business profile</h2>
             <p>
-              Business information is stored as private owner-scoped application data. Verification
-              is not implied.
+              Profiles stay private unless you choose to publish them. Only public business details
+              and approved proposal summaries are visible to visitors; verification is not implied.
             </p>
             <label className="proposal-field">
               <span>Business name</span>
@@ -388,6 +410,13 @@ export function WorkspaceFeatureContent({
               <span>Country</span>
               <Input name="country" maxLength={120} />
             </label>
+            <label className="proposal-field">
+              <span>Profile visibility</span>
+              <select name="visibility" defaultValue="private">
+                <option value="private">Private</option>
+                <option value="public">Public profile</option>
+              </select>
+            </label>
             <Button variant="gold" type="submit" disabled={loading}>
               Save business
             </Button>
@@ -399,14 +428,35 @@ export function WorkspaceFeatureContent({
             ) : (
               businesses.map((business) => (
                 <article className="proposal-record" key={business.id}>
-                  <h3>{business.name}</h3>
+                  <div className="workspace-section-heading">
+                    <h3>{business.name}</h3>
+                    <Button
+                      type="button"
+                      variant="quiet"
+                      onClick={() => void toggleBusinessVisibility(business)}
+                    >
+                      {business.visibility === "public" ? "Make private" : "Publish profile"}
+                    </Button>
+                  </div>
                   <p>{business.description || "No description added."}</p>
                   <p>
                     {[business.city, business.country].filter(Boolean).join(", ") ||
                       "Location not provided"}{" "}
                     · {business.category || "Category not provided"}
                   </p>
-                  <span>Verification: {business.verification_status}</span>
+                  <span>
+                    {business.visibility === "public" ? "Public" : "Private"} · Verification:{" "}
+                    {business.verification_status}
+                  </span>
+                  {business.visibility === "public" && (
+                    <Link
+                      to="/businesses/$businessId"
+                      params={{ businessId: business.id }}
+                      className="text-sm text-primary underline-offset-4 hover:underline"
+                    >
+                      View public profile
+                    </Link>
+                  )}
                 </article>
               ))
             )}

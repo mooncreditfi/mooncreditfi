@@ -12,6 +12,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { WalletConnectButton } from "@/components/wallet/wallet-connect";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -108,10 +109,6 @@ export function OpportunitiesContentClient() {
   }, [availablePools, search, statusFilter]);
 
   function reviewContribution(pool: LivePool) {
-    if (!publicKey || !anchorWallet) {
-      toast.error("Connect a Solana wallet to contribute.");
-      return;
-    }
     let amount: BN;
     try {
       amount = parseUsdcAmount(contributionAmounts[pool.publicKey.toBase58()] ?? "");
@@ -353,20 +350,14 @@ export function OpportunitiesContentClient() {
                           inputMode="decimal"
                           aria-label={`Contribution amount for pool ${shortKey(poolKey)} in USDC`}
                         />
-                        {publicKey && anchorWallet ? (
-                          <Button
-                            type="button"
-                            variant="gold"
-                            disabled={busy}
-                            onClick={() =>
-                              reviewContribution({ publicKey: poolPublicKey, account })
-                            }
-                          >
-                            Review contribution
-                          </Button>
-                        ) : (
-                          <span className="wallet-action-hint">Connect wallet to contribute.</span>
-                        )}
+                        <Button
+                          type="button"
+                          variant="gold"
+                          disabled={busy}
+                          onClick={() => reviewContribution({ publicKey: poolPublicKey, account })}
+                        >
+                          Choose payment
+                        </Button>
                       </div>
                     </label>
                   </>
@@ -390,23 +381,59 @@ export function OpportunitiesContentClient() {
                 <>
                   You are contributing {formatUsdc(pendingContribution.amount)} USDC to pool{" "}
                   {shortKey(pendingContribution.pool.publicKey.toBase58())} on Solana{" "}
-                  {SOLANA_NETWORK}. Review the amount and pool before continuing. Your wallet will
-                  ask you to approve the transaction; no funds move until you sign.
+                  {SOLANA_NETWORK}. Select an available payment method. Your wallet will ask you to
+                  approve the transaction; no funds move until you sign.
                 </>
               )}
             </AlertDialogDescription>
           </AlertDialogHeader>
+          <fieldset className="contribution-payment-methods">
+            <legend>Payment method</legend>
+            <label className="contribution-payment-option is-available">
+              <input type="radio" name="contribution-payment-method" defaultChecked />
+              <span>
+                <strong>Solana wallet</strong>
+                <small>Available · USDC on Solana {SOLANA_NETWORK}</small>
+              </span>
+            </label>
+            <div className="contribution-payment-option is-unavailable" aria-disabled="true">
+              <span className="payment-method-indicator" aria-hidden="true" />
+              <span>
+                <strong>Mobile Money</strong>
+                <small>Not available yet · PSP integration is planned</small>
+              </span>
+            </div>
+            <div className="contribution-payment-option is-unavailable" aria-disabled="true">
+              <span className="payment-method-indicator" aria-hidden="true" />
+              <span>
+                <strong>Bank payment</strong>
+                <small>Not available yet · PSP integration is planned</small>
+              </span>
+            </div>
+          </fieldset>
+          {(!publicKey || !anchorWallet) && (
+            <div className="contribution-wallet-prompt">
+              <p>A Solana wallet is needed only to make this on-chain contribution.</p>
+              <WalletConnectButton
+                requireAuthentication={false}
+                buttonLabel="Connect wallet"
+                inline
+              />
+            </div>
+          )}
           <AlertDialogFooter>
             <AlertDialogCancel disabled={busy}>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              disabled={busy}
-              onClick={(event) => {
-                event.preventDefault();
-                void contribute();
-              }}
-            >
-              {busy ? "Waiting for wallet…" : "Continue to wallet"}
-            </AlertDialogAction>
+            {publicKey && anchorWallet && (
+              <AlertDialogAction
+                disabled={busy}
+                onClick={(event) => {
+                  event.preventDefault();
+                  void contribute();
+                }}
+              >
+                {busy ? "Waiting for wallet…" : "Continue to wallet"}
+              </AlertDialogAction>
+            )}
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

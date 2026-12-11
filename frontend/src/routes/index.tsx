@@ -25,7 +25,6 @@ import {
 import { SiSolana } from "react-icons/si";
 import aboutVideo from "@/assets/gif.mp4";
 import { Button } from "@/components/ui/button";
-import { WalletConnectButton } from "@/components/wallet/wallet-connect";
 import {
   Accordion,
   AccordionContent,
@@ -158,7 +157,9 @@ function Index() {
             })}
           </nav>
           <div className="header-actions shrink-0">
-            <WalletConnectButton showBalance />
+            <Button asChild variant="quiet">
+              <Link to="/auth">Sign in</Link>
+            </Button>
             <Button
               variant="ghost"
               size="icon"
