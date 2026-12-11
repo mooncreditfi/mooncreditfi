@@ -196,7 +196,6 @@ function Index() {
         <section className="hero" id="home">
           <div className="container-wide hero-grid">
             <div className="hero-copy">
-              <Eyebrow icon={Handshake}>Trust-led Mudarabah finance</Eyebrow>
               <h1>
                 Decentralized
                 <br />
