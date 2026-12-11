@@ -243,7 +243,7 @@
   background-color: #080f31;
   background-image:
     linear-gradient(90deg, rgba(6, 11, 38, 0.92) 0%, rgba(6, 11, 38, 0.72) 42%, rgba(6, 11, 38, 0.12) 72%, rgba(6, 11, 38, 0.05) 100%),
-    url("/hero-africa-network.svg");
+    url("/hero-africa-network.png");
   background-position: center;
   background-size: cover;
   isolation: isolate;
@@ -392,48 +392,6 @@
   height: 25px;
   flex-shrink: 0;
   color: #9945ff;
-}
-.hero-visual {
-  position: relative;
-  min-width: 0;
-  margin-left: -24px;
-  margin-right: -58px;
-}
-.hero-art {
-  width: 100%;
-  display: block;
-  mix-blend-mode: screen;
-  animation: float 7s ease-in-out infinite;
-}
-.visual-panel {
-  position: absolute;
-  right: 12%;
-  bottom: 16%;
-  padding: 13px 16px;
-  border: 1px solid color-mix(in oklch, var(--primary) 65%, var(--border));
-  background: color-mix(in oklch, var(--secondary) 82%, transparent);
-  backdrop-filter: blur(15px);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  transform: rotate(-2deg);
-  box-shadow:
-    0 18px 45px color-mix(in oklch, var(--background) 55%, transparent),
-    var(--shadow-glow);
-}
-.visual-panel svg {
-  color: var(--gold);
-  width: 25px;
-  height: 25px;
-}
-.visual-panel strong {
-  font-size: 12px;
-  display: block;
-}
-.visual-panel span {
-  font-size: 10px;
-  color: var(--muted-foreground);
 }
 .illustration-caption {
   text-align: center;
@@ -1114,9 +1072,6 @@
   .hero-grid {
     min-height: 610px;
   }
-  .hero-visual {
-    margin-right: -40px;
-  }
   .hero-credentials {
     gap: 12px;
   }
@@ -1333,25 +1288,6 @@
   }
   .solana-mark {
     width: 20px;
-  }
-  .hero-visual {
-    margin-left: -13px;
-    margin-right: -13px;
-  }
-  .visual-panel {
-    right: 8%;
-    bottom: 14%;
-    padding: 9px 12px;
-  }
-  .visual-panel strong {
-    font-size: 10px;
-  }
-  .visual-panel span {
-    font-size: 8px;
-  }
-  .visual-panel svg {
-    width: 20px;
-    height: 20px;
   }
   .illustration-caption {
     margin-top: -6px;
