@@ -194,6 +194,13 @@ function Index() {
       </header>
       <main>
         <section className="hero" id="home">
+          <img
+            className="hero-background"
+            src="/hero.webp"
+            fetchPriority="high"
+            alt="Fabric shop owner smiling at her phone"
+          />
+          <div className="hero-overlay" aria-hidden="true" />
           <div className="container-wide hero-grid">
             <div className="hero-copy">
               <Eyebrow icon={Handshake}>Trust-led Mudarabah finance</Eyebrow>
@@ -240,23 +247,6 @@ function Index() {
                   <span>
                     Transparent<strong>Terms</strong>
                   </span>
-                </div>
-              </div>
-            </div>
-            <div className="hero-visual">
-              <img
-                className="hero-art"
-                src="/mooncredit-finance.svg"
-                width="1672"
-                height="941"
-                fetchPriority="high"
-                alt="Illustrative violet finance dashboard, gold Solana-inspired coins and a glowing architectural crescent"
-              />
-              <div className="visual-panel">
-                <Handshake />
-                <div>
-                  <strong>Trust before capital</strong>
-                  <span>Clear terms · accountable records</span>
                 </div>
               </div>
             </div>
