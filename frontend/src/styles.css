@@ -253,16 +253,28 @@
   background-position: center;
   background-size: cover;
   isolation: isolate;
+  overflow: hidden;
 }
-.hero::after {
-  content: "";
-  pointer-events: none;
+.hero-background {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(var(--border) 0.65px, transparent 0.65px);
-  background-size: 24px 24px;
-  mask-image: linear-gradient(90deg, transparent 45%, var(--background));
-  opacity: 0.22;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+  z-index: 0;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #070b2a 0%,
+    rgba(7, 11, 42, 0.94) 38%,
+    rgba(7, 11, 42, 0.58) 58%,
+    rgba(7, 11, 42, 0.08) 78%
+  );
+  z-index: 1;
 }
 .hero-grid {
   min-height: min(720px, calc(100svh - 88px));
@@ -271,7 +283,7 @@
   align-items: center;
   gap: 12px;
   position: relative;
-  z-index: 1;
+  z-index: 2;
   padding-block: 65px 72px;
 }
 .hero-copy {
@@ -285,7 +297,7 @@
   padding: 8px 11px;
   border: 1px solid color-mix(in oklch, var(--gold) 25%, var(--border));
   border-radius: 999px;
-  background: color-mix(in oklch, var(--card) 76%, transparent);
+  background: rgba(7, 11, 42, 0.68);
   font-size: 10px;
   letter-spacing: 1.1px;
 }
@@ -335,13 +347,13 @@
   color: var(--gold);
 }
 .hero-solana {
-  color: var(--violet-soft);
+  color: var(--gold);
 }
 .hero-description {
   max-width: 470px;
   font-size: 16px;
   line-height: 1.75;
-  color: var(--muted-foreground);
+  color: rgba(255, 255, 255, 0.82);
 }
 .hero-buttons {
   display: flex;
@@ -363,7 +375,8 @@
   padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: color-mix(in oklch, var(--card) 72%, transparent);
+  background: rgba(7, 11, 42, 0.72);
+  backdrop-filter: blur(8px);
 }
 .credential {
   display: flex;
@@ -384,12 +397,12 @@
 .credential span {
   display: block;
   font-size: 10px;
-  color: var(--muted-foreground);
+  color: rgba(255, 255, 255, 0.78);
   line-height: 1.55;
 }
 .credential strong {
   font-size: 11px;
-  color: var(--foreground);
+  color: rgba(255, 255, 255, 0.92);
   display: block;
   font-weight: 600;
 }
@@ -1261,16 +1274,30 @@
   }
   .hero {
     padding-top: 74px;
+    min-height: calc(100svh - 74px);
+  }
+  .hero-overlay {
+    background: linear-gradient(
+      to top,
+      #070b2a 0%,
+      rgba(7, 11, 42, 0.96) 38%,
+      rgba(7, 11, 42, 0.58) 68%,
+      rgba(7, 11, 42, 0.12) 100%
+    );
+  }
+  .hero-background {
+    object-position: 75% center;
   }
   .section {
     scroll-margin-top: 74px;
   }
   .hero-grid {
     grid-template-columns: 1fr;
-    padding-top: 42px;
-    padding-bottom: 35px;
+    align-items: end;
+    padding-top: 120px;
+    padding-bottom: 28px;
     gap: 20px;
-    min-height: 0;
+    min-height: calc(100svh - 74px);
   }
   .hero-badge {
     font-size: 9px;

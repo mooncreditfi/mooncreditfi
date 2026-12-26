@@ -195,6 +195,13 @@ function Index() {
       </header>
       <main>
         <section className="hero" id="home">
+          <img
+            className="hero-background"
+            src="/hero.webp"
+            fetchPriority="high"
+            alt="Fabric shop owner smiling at her phone"
+          />
+          <div className="hero-overlay" aria-hidden="true" />
           <div className="container-wide hero-grid">
             <div className="hero-copy">
               <h1>
