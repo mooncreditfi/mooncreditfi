@@ -240,18 +240,7 @@
 .hero {
   position: relative;
   padding-top: 88px;
-  background-color: #080f31;
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(6, 11, 38, 0.92) 0%,
-      rgba(6, 11, 38, 0.72) 42%,
-      rgba(6, 11, 38, 0.12) 72%,
-      rgba(6, 11, 38, 0.05) 100%
-    ),
-    url("/hero-africa-network.png");
-  background-position: center;
-  background-size: cover;
+  background-color: #070b2a;
   isolation: isolate;
   overflow: hidden;
 }
@@ -495,13 +484,88 @@
   font-weight: 600;
   margin-top: 20px;
 }
-.about-video-wrap {
+.image-frame {
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--card);
   box-shadow: var(--shadow-glow);
+}
+.about-image-wrap,
+.audience-image-wrap {
+  aspect-ratio: 16 / 9;
+}
+.about-image,
+.audience-image,
+.image-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.image-hover {
+  transition: transform 0.55s ease;
+}
+.image-frame:hover .image-hover,
+.audience-card:hover .image-hover {
+  transform: scale(1.04);
+}
+.audience-section {
+  background: color-mix(in oklch, var(--card) 28%, var(--background));
+}
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+}
+.audience-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in oklch, var(--card) 92%, var(--background));
+}
+.audience-image-wrap {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+}
+.audience-card-copy {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding: clamp(22px, 3vw, 32px);
+}
+.audience-card-copy h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+.audience-card-copy p {
+  min-height: 3.5em;
+  max-width: 400px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.audience-card-copy .button-gold {
+  min-height: 44px;
+  padding-inline: 18px;
+}
+.illustrative-preview {
+  margin: 56px auto 0;
+  max-width: 880px;
+  background: var(--background);
+}
+.illustrative-preview video {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+.illustrative-preview figcaption {
+  padding: 12px 16px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  text-align: center;
 }
 .icon-tile {
   background: var(--surface-highlight);
@@ -517,12 +581,6 @@
 .icon-tile svg {
   width: 21px;
   height: 21px;
-}
-.about-video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
 }
 .features-section {
   border-block: 1px solid var(--border);
@@ -1389,6 +1447,13 @@
     grid-template-columns: 1fr;
     gap: 12px;
   }
+  .audience-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .illustrative-preview {
+    margin-top: 36px;
+  }
   .feature-card {
     padding: 24px;
   }
@@ -1882,6 +1947,10 @@
   }
   .motion-ready .reveal {
     opacity: 1;
+    transform: none;
+  }
+  .image-frame:hover .image-hover,
+  .audience-card:hover .image-hover {
     transform: none;
   }
 }
