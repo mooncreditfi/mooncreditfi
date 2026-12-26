@@ -13,6 +13,10 @@ vi.mock("@tanstack/react-router", () => ({
   useNavigate: () => vi.fn(),
 }));
 
+vi.mock("@/components/auth-provider", () => ({
+  useAuth: () => ({ user: null, loading: false }),
+}));
+
 vi.mock("@solana/wallet-adapter-react", async () => {
   const { PublicKey } = await import("@solana/web3.js");
   return {

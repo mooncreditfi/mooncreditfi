@@ -84,6 +84,20 @@ type IndexedTransactionRow = {
   raw_event: Json;
   indexed_at: string;
 };
+type FiatPaymentRecordRow = {
+  id: string;
+  user_id: string;
+  opportunity_id: string;
+  payment_provider: string;
+  payment_method: "mobile_money" | "bank";
+  currency: string;
+  amount: number;
+  payment_reference: string;
+  payment_status: "pending" | "processing" | "confirmed" | "failed" | "cancelled" | "refunded";
+  provider_transaction_reference: string | null;
+  created_at: string;
+  updated_at: string;
+};
 type NotificationRow = {
   id: string;
   user_id: string;
@@ -136,6 +150,7 @@ export type Database = {
       business_documents: Table<BusinessDocumentRow>;
       business_reports: Table<BusinessReportRow>;
       indexed_transactions: Table<IndexedTransactionRow>;
+      fiat_payment_records: Table<FiatPaymentRecordRow>;
       notifications: Table<NotificationRow>;
       notification_preferences: Table<{
         user_id: string;
@@ -143,7 +158,40 @@ export type Database = {
         updated_at: string;
       }>;
     };
-    Views: { [_ in never]: never };
+    Views: {
+      public_business_profiles: {
+        Row: Pick<
+          BusinessRow,
+          | "id"
+          | "name"
+          | "description"
+          | "category"
+          | "country"
+          | "city"
+          | "verification_status"
+          | "created_at"
+          | "updated_at"
+        >;
+        Relationships: [];
+      };
+      public_funding_proposals: {
+        Row: Omit<
+          Pick<
+            FundingProposalRow,
+            | "id"
+            | "business_id"
+            | "title"
+            | "summary"
+            | "token_mint"
+            | "entrepreneur_profit_share_bps"
+            | "term_months"
+            | "submitted_at"
+          >,
+          "requested_amount"
+        > & { requested_amount: string };
+        Relationships: [];
+      };
+    };
     Functions: { [_ in never]: never };
     Enums: { [_ in never]: never };
     CompositeTypes: { [_ in never]: never };

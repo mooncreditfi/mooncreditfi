@@ -25,7 +25,6 @@ import {
 import { SiSolana } from "react-icons/si";
 import aboutVideo from "@/assets/gif.mp4";
 import { Button } from "@/components/ui/button";
-import { WalletConnectButton } from "@/components/wallet/wallet-connect";
 import {
   Accordion,
   AccordionContent,
@@ -158,7 +157,9 @@ function Index() {
             })}
           </nav>
           <div className="header-actions shrink-0">
-            <WalletConnectButton showBalance />
+            <Button asChild variant="quiet">
+              <Link to="/auth">Sign in</Link>
+            </Button>
             <Button
               variant="ghost"
               size="icon"
@@ -203,17 +204,14 @@ function Index() {
           <div className="hero-overlay" aria-hidden="true" />
           <div className="container-wide hero-grid">
             <div className="hero-copy">
-              <Eyebrow icon={Handshake}>Trust-led Mudarabah finance</Eyebrow>
               <h1>
-                Decentralized
+                Ethical Financing
                 <br />
-                <span className="gold-text">
-                  Business Financing on <span className="hero-solana">Solana</span>
-                </span>
+                <span className="gold-text">for African Businesses</span>
               </h1>
               <p className="hero-description">
-                Connecting African businesses with ethical investors through transparent profit
-                sharing.
+                Connecting African businesses with capital providers through transparent,
+                Shariah-aligned profit-sharing.
               </p>
               <div className="hero-buttons">
                 <Button asChild variant="gold">

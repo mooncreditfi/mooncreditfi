@@ -7,6 +7,8 @@ import {
   WalletProvider as AdapterWalletProvider,
   useWallet,
 } from "@solana/wallet-adapter-react";
+import { supabase } from "@/integrations/supabase/client";
+import { isWalletAuthSession, isWalletAuthenticatedUser } from "@/lib/wallet-auth";
 import { clearWalletAuthSession } from "@/lib/wallet-session-cleanup";
 
 export function WalletProviderClient({ children }: { children: ReactNode }) {
@@ -20,7 +22,7 @@ export function WalletProviderClient({ children }: { children: ReactNode }) {
 
   return (
     <ConnectionProvider endpoint="https://api.devnet.solana.com">
-      <AdapterWalletProvider wallets={wallets} autoConnect>
+      <AdapterWalletProvider wallets={wallets} autoConnect={false}>
         <WalletSessionMonitor />
         {children}
       </AdapterWalletProvider>
@@ -36,10 +38,21 @@ function WalletSessionMonitor() {
     const address = publicKey?.toBase58() ?? null;
     const previous = lastAddress.current;
     lastAddress.current = address;
-    if (previous && previous !== address) {
-      void clearWalletAuthSession().catch((error: unknown) => {
-        console.error("Could not clear the previous wallet session.", error);
-      });
+    if (previous !== address && (previous || address)) {
+      void supabase.auth
+        .getUser()
+        .then(async ({ data, error }) => {
+          if (error) throw error;
+          if (
+            isWalletAuthSession(data.user) &&
+            !isWalletAuthenticatedUser(data.user, address ?? undefined)
+          ) {
+            await clearWalletAuthSession();
+          }
+        })
+        .catch((error: unknown) => {
+          console.error("Could not validate the previous wallet session.", error);
+        });
     }
   }, [publicKey]);
 

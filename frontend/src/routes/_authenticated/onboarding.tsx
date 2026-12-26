@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import { Loader2, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/components/auth-provider";
 import { Workspace, WorkspaceTitle } from "@/components/workspace";
 import { pageMetadata } from "@/lib/page-metadata";
 import { saveMoonCreditProfile, type MoonCreditRole } from "@/lib/account-profile";
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/_authenticated/onboarding")({
 
 function Onboarding() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [roles, setRoles] = useState<MoonCreditRole[]>([]);
   const [busy, setBusy] = useState(false);
 
@@ -33,7 +35,7 @@ function Onboarding() {
     const form = new FormData(event.currentTarget);
     const profile = {
       full_name: String(form.get("full_name") ?? "").trim(),
-      email: String(form.get("email") ?? "").trim(),
+      email: String(form.get("email") ?? user?.email ?? "").trim(),
       phone: String(form.get("phone") ?? "").trim(),
       country: String(form.get("country") ?? "").trim(),
       city: String(form.get("city") ?? "").trim(),
@@ -76,7 +78,15 @@ function Onboarding() {
               <span>
                 Email address <b>Required</b>
               </span>
-              <input name="email" type="email" required maxLength={254} autoComplete="email" />
+              <input
+                name="email"
+                type="email"
+                required
+                maxLength={254}
+                autoComplete="email"
+                defaultValue={user?.email ?? ""}
+                readOnly={Boolean(user?.email)}
+              />
             </label>
             <label>
               <span>
