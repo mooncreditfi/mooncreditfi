@@ -296,20 +296,67 @@ function Index() {
                 <ArrowRight size={15} />
               </a>
             </div>
-            <div className="about-video-wrap reveal">
-              <video
-                className="about-video"
-                autoPlay
-                controls
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                aria-label="MoonCreditFi reputation and funding overview"
-              >
-                <source src={aboutVideo} type="video/mp4" />
-                Your browser does not support video playback.
-              </video>
+            <div className="about-image-wrap image-frame reveal">
+              <img
+                className="about-image image-hover"
+                src="/mudarabah.webp"
+                alt="Two men reviewing Mudarabah financing together on a tablet"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </section>
+        <section id="who-its-for" className="section audience-section">
+          <div className="container-wide">
+            <div className="section-top reveal">
+              <div>
+                <Eyebrow icon={Handshake}>Who it's for</Eyebrow>
+                <h2 className="section-heading">
+                  Built for <span className="gold-text">Shared Growth.</span>
+                </h2>
+              </div>
+            </div>
+            <div className="audience-grid">
+              <article className="audience-card reveal">
+                <div className="audience-image-wrap image-frame">
+                  <img
+                    className="audience-image image-hover"
+                    src="/entrepreneur.webp"
+                    alt="Entrepreneur working at a laptop in her fabric shop"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="audience-card-copy">
+                  <h3>For Entrepreneurs</h3>
+                  <p>Submit your funding target and proposed profit-share terms.</p>
+                  <Button asChild variant="gold">
+                    <a href="#how-it-works">
+                      How It Works
+                      <ArrowRight />
+                    </a>
+                  </Button>
+                </div>
+              </article>
+              <article className="audience-card reveal">
+                <div className="audience-image-wrap image-frame">
+                  <img
+                    className="audience-image image-hover"
+                    src="/investor.webp"
+                    alt="Investor in a blue suit reviewing his phone"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="audience-card-copy">
+                  <h3>For Investors</h3>
+                  <p>Review pool terms before choosing to contribute.</p>
+                  <Button asChild variant="gold">
+                    <Link to="/opportunities">
+                      Explore Opportunities
+                      <ArrowRight />
+                    </Link>
+                  </Button>
+                </div>
+              </article>
             </div>
           </div>
         </section>
@@ -338,6 +385,22 @@ function Index() {
                 </article>
               ))}
             </div>
+            <figure className="illustrative-preview image-frame reveal">
+              <video
+                className="about-video"
+                autoPlay
+                controls
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                aria-label="Illustrative MoonCreditFi platform preview"
+              >
+                <source src={aboutVideo} type="video/mp4" />
+                Your browser does not support video playback.
+              </video>
+              <figcaption>Illustrative preview</figcaption>
+            </figure>
           </div>
         </section>
         <section id="how-it-works" className="section">
